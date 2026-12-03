@@ -16,7 +16,7 @@ OBJECT_DECLARE_SIMPLE_TYPE(XMC4500State, XMC4500_SOC)
 struct XMC4500State 
 {
     SysBusDevice parent_obj;
-    ARMv7MState mcu;
+    ARMv7MState armv7m;
 
     MemoryRegion sram;
     MemoryRegion flash;
