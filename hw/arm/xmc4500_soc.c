@@ -69,27 +69,30 @@ static void xmc4500_soc_realize(DeviceState* dev_soc, Error** errp)
     }
 
     /*create unimplemented devices in the memory as where they sould be*/
-    create_unimplemented_device("timer[2]",  0x40000000, 0x400);
-    create_unimplemented_device("timer[3]",  0x40000400, 0x400);
-    create_unimplemented_device("timer[4]",  0x40000800, 0x400);
-    create_unimplemented_device("timer[6]",  0x40001000, 0x400);
-    create_unimplemented_device("timer[7]",  0x40001400, 0x400);
-    create_unimplemented_device("RTC",       0x40002800, 0x400);
-    create_unimplemented_device("WWDG",      0x40002C00, 0x400);
-    create_unimplemented_device("IWDG",      0x40003000, 0x400);
-    create_unimplemented_device("I2C1",      0x40005400, 0x400);
-    create_unimplemented_device("I2C2",      0x40005800, 0x400);
-    create_unimplemented_device("BKP",       0x40006C00, 0x400);
-    create_unimplemented_device("PWR",       0x40007000, 0x400);
-    create_unimplemented_device("DAC",       0x40007400, 0x400);
-    create_unimplemented_device("CEC",       0x40007800, 0x400);
-    create_unimplemented_device("AFIO",      0x40010000, 0x400);
-    create_unimplemented_device("EXTI",      0x40010400, 0x400);
-    create_unimplemented_device("GPIOA",     0x40010800, 0x400);
-    create_unimplemented_device("GPIOB",     0x40010C00, 0x400);
-    create_unimplemented_device("GPIOC",     0x40011000, 0x400);
-    create_unimplemented_device("GPIOD",     0x40011400, 0x400);
-    create_unimplemented_device("GPIOE",     0x40011800, 0x400);
+    /*Peripherals 0*/
+    create_unimplemented_device("PBA0",      0x40000000, 0x400);
+    create_unimplemented_device("VADC",      0x40000400, 0x400);
+    create_unimplemented_device("DSD",       0x40000800, 0x400);
+    create_unimplemented_device("CCU40",     0x40001000, 0x400);
+    create_unimplemented_device("CCU41",     0x40001400, 0x400);
+    create_unimplemented_device("CCU42",     0x40002800, 0x400);
+    create_unimplemented_device("CCU80",     0x40002C00, 0x400);
+    create_unimplemented_device("CCU81",     0x40003000, 0x400);
+    create_unimplemented_device("POSIF0",    0x40005400, 0x400);
+    create_unimplemented_device("POSIF1",    0x40005800, 0x400);
+    create_unimplemented_device("USIC0",     0x40006C00, 0x400);
+    create_unimplemented_device("ERU1",      0x40007000, 0x400);
+    /*Peripherals 1*/
+    create_unimplemented_device("PBA1",      0x40007400, 0x400);
+    create_unimplemented_device("CCU43",     0x40007800, 0x400);
+    create_unimplemented_device("LEDTS0",    0x40010000, 0x400);
+    create_unimplemented_device("CAN",       0x40010400, 0x400);
+    create_unimplemented_device("DAC",       0x40010800, 0x400);
+    create_unimplemented_device("SDMMC",     0x40010C00, 0x400);
+    create_unimplemented_device("USIC1",     0x40011000, 0x400);
+    create_unimplemented_device("USIC2",     0x40011400, 0x400);
+    create_unimplemented_device("PORTS",     0x40011800, 0x400);
+    /*Peripherals 2*/
     create_unimplemented_device("ADC1",      0x40012400, 0x400);
     create_unimplemented_device("timer[1]",  0x40012C00, 0x400);
     create_unimplemented_device("timer[15]", 0x40014000, 0x400);
