@@ -93,16 +93,38 @@ static void xmc4500_soc_realize(DeviceState* dev_soc, Error** errp)
     create_unimplemented_device("USIC2",     0x40011400, 0x400);
     create_unimplemented_device("PORTS",     0x40011800, 0x400);
     /*Peripherals 2*/
-    create_unimplemented_device("ADC1",      0x40012400, 0x400);
-    create_unimplemented_device("timer[1]",  0x40012C00, 0x400);
-    create_unimplemented_device("timer[15]", 0x40014000, 0x400);
-    create_unimplemented_device("timer[16]", 0x40014400, 0x400);
-    create_unimplemented_device("timer[17]", 0x40014800, 0x400);
-    create_unimplemented_device("DMA",       0x40020000, 0x400);
-    create_unimplemented_device("RCC",       0x40021000, 0x400);
-    create_unimplemented_device("Flash Int", 0x40022000, 0x400);
-    create_unimplemented_device("CRC",       0x40023000, 0x400);
-
+    create_unimplemented_device("PBA2",      0x40012400, 0x400);
+    create_unimplemented_device("SCU&RTC",   0x40012C00, 0x400);
+    create_unimplemented_device("WDR",       0x40014000, 0x400);
+    create_unimplemented_device("ETH",       0x40014400, 0x400);
+    create_unimplemented_device("DMA0",      0x40014800, 0x400);
+    create_unimplemented_device("DMA1",      0x40020000, 0x400);
+    create_unimplemented_device("FCE",       0x40021000, 0x400);
+    create_unimplemented_device("USB",       0x40022000, 0x400);
+    /*Peripherals 3*/
+    create_unimplemented_device("PMU0reg",   0x40023000, 0x400);
+    create_unimplemented_device("PMU0pref",  0x40023000, 0x400);
+    create_unimplemented_device("EBUreg",    0x40023000, 0x400);
+    /*External SRAM*/
+    create_unimplemented_device("EBUCS0m",   0x40023000, 0x400);
+    create_unimplemented_device("EBUCS1m",   0x40023000, 0x400);
+    create_unimplemented_device("EBUCS2m",   0x40023000, 0x400);
+    create_unimplemented_device("EBUCS3m",   0x40023000, 0x400);
+    /*External device*/
+    create_unimplemented_device("EBUCS0d",   0x40023000, 0x400);
+    create_unimplemented_device("EBUCS1d",   0x40023000, 0x400);
+    create_unimplemented_device("EBUCS2d",   0x40023000, 0x400);
+    create_unimplemented_device("EBUCS3d",   0x40023000, 0x400);
+    /*Private peripheral Bus*/
+    create_unimplemented_device("ITM",       0x40023000, 0x400);
+    create_unimplemented_device("DWT",       0x40023000, 0x400);
+    create_unimplemented_device("FPB",       0x40023000, 0x400);
+    create_unimplemented_device("SCS",       0x40023000, 0x400);
+    create_unimplemented_device("SysTick",   0x40023000, 0x400);
+    create_unimplemented_device("FPU",       0x40023000, 0x400);
+    create_unimplemented_device("TPIU",      0x40023000, 0x400);
+    create_unimplemented_device("ETM",       0x40023000, 0x400);
+    create_unimplemented_device("ROMtbl",    0x40023000, 0x400);
 }
 
 
