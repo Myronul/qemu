@@ -16,15 +16,15 @@ static void xmc4500_soc_initfn(Object* obj)
     XMC4500State* state = XMC4500_SOC(obj);
 
     object_initialize_child(obj, "armv7m", &state->armv7m, TYPE_ARMV7M);
-    state->sysclk = qdev_init_clock_in(DEVICE(s), "sysclk", NULL, NULL, 0);
-    state->refclk = qdev_init_clock_in(DEVICE(s), "refclk", NULL, NULL, 0);
+    state->sysclk = qdev_init_clock_in(DEVICE(state), "sysclk", NULL, NULL, 0);
+    state->refclk = qdev_init_clock_in(DEVICE(state), "refclk", NULL, NULL, 0);
 }
 
 
 static void xmc4500_soc_realize(DeviceState* dev_soc, Error** errp)
 {
     XMC4500State* state = XMC4500_SOC(dev_soc);
-    DeviceState* dev; /*current device part from object*/
+    //DeviceState* dev; /*current device part from object*/
     DeviceState* armv7m; /*parent class part from object*/
     MemoryRegion* systemMemory = get_system_memory();
 
@@ -45,9 +45,11 @@ static void xmc4500_soc_realize(DeviceState* dev_soc, Error** errp)
 
     /*Init flash region*/
     memory_region_init_rom(&(state->flash), OBJECT(dev_soc), "XMC4500.flash", FLASH_SIZE, &error_fatal);
-    memory_region_init_alias(&(state->alias), OBJECT(dev_soc), "XMC4500.flash.alias", FLASH_SIZE, &error_fatal);
+    memory_region_init_alias(&state->flash_alias, OBJECT(dev_soc),
+                            "XMC4500.flash.alias", &state->flash, 0,
+                            FLASH_SIZE);
     memory_region_add_subregion(systemMemory, FLASH_BASE_ADDRESS, &(state->flash));
-    memory_region_add_subregion(systemMemory, 0, &(state->alias));
+    memory_region_add_subregion(systemMemory, 0, &(state->flash_alias));
 
     /*Init SRAM*/
     memory_region_init_ram(&(state->sram), NULL, "XMC4500.sram", SRAM_SIZE, &error_fatal);
@@ -70,61 +72,41 @@ static void xmc4500_soc_realize(DeviceState* dev_soc, Error** errp)
 
     /*create unimplemented devices in the memory as where they sould be*/
     /*Peripherals 0*/
-    create_unimplemented_device("PBA0",      0x40000000, 0x400);
-    create_unimplemented_device("VADC",      0x40000400, 0x400);
-    create_unimplemented_device("DSD",       0x40000800, 0x400);
-    create_unimplemented_device("CCU40",     0x40001000, 0x400);
-    create_unimplemented_device("CCU41",     0x40001400, 0x400);
-    create_unimplemented_device("CCU42",     0x40002800, 0x400);
-    create_unimplemented_device("CCU80",     0x40002C00, 0x400);
-    create_unimplemented_device("CCU81",     0x40003000, 0x400);
-    create_unimplemented_device("POSIF0",    0x40005400, 0x400);
-    create_unimplemented_device("POSIF1",    0x40005800, 0x400);
-    create_unimplemented_device("USIC0",     0x40006C00, 0x400);
-    create_unimplemented_device("ERU1",      0x40007000, 0x400);
+    create_unimplemented_device("PBA0",      0x40000000, 0x4000);
+    create_unimplemented_device("VADC",      0x40004000, 0x4000);
+    create_unimplemented_device("DSD",       0x40008000, 0x4000);
+    create_unimplemented_device("CCU40",     0x4000C000, 0x4000);
+    create_unimplemented_device("CCU41",     0x40010000, 0x4000);
+    create_unimplemented_device("CCU42",     0x40014000, 0x4000);
+    create_unimplemented_device("CCU80",     0x40020000, 0x4000);
+    create_unimplemented_device("CCU81",     0x40024000, 0x4000);
+    create_unimplemented_device("POSIF0",    0x40028000, 0x4000);
+    create_unimplemented_device("POSIF1",    0x4002C000, 0x4000);
+    create_unimplemented_device("USIC0",     0x40030000, 0x4000);
+    create_unimplemented_device("ERU1",      0x40480000, 0x4000);
     /*Peripherals 1*/
-    create_unimplemented_device("PBA1",      0x40007400, 0x400);
-    create_unimplemented_device("CCU43",     0x40007800, 0x400);
-    create_unimplemented_device("LEDTS0",    0x40010000, 0x400);
-    create_unimplemented_device("CAN",       0x40010400, 0x400);
-    create_unimplemented_device("DAC",       0x40010800, 0x400);
-    create_unimplemented_device("SDMMC",     0x40010C00, 0x400);
-    create_unimplemented_device("USIC1",     0x40011000, 0x400);
-    create_unimplemented_device("USIC2",     0x40011400, 0x400);
-    create_unimplemented_device("PORTS",     0x40011800, 0x400);
+    create_unimplemented_device("PBA1",      0x48000000, 0x4000);
+    create_unimplemented_device("CCU43",     0x48004000, 0x4000);
+    create_unimplemented_device("LEDTS0",    0x48010000, 0x4000);
+    create_unimplemented_device("CAN",       0x48014000, 0x4000);
+    create_unimplemented_device("DAC",       0x48018000, 0x4000);
+    create_unimplemented_device("SDMMC",     0x4801C000, 0x4000);
+    create_unimplemented_device("USIC1",     0x48020000, 0x4000);
+    create_unimplemented_device("USIC2",     0x48024000, 0x4000);
+    create_unimplemented_device("PORTS",     0x48028000, 0x4000);
     /*Peripherals 2*/
-    create_unimplemented_device("PBA2",      0x40012400, 0x400);
-    create_unimplemented_device("SCU&RTC",   0x40012C00, 0x400);
-    create_unimplemented_device("WDR",       0x40014000, 0x400);
-    create_unimplemented_device("ETH",       0x40014400, 0x400);
-    create_unimplemented_device("DMA0",      0x40014800, 0x400);
-    create_unimplemented_device("DMA1",      0x40020000, 0x400);
-    create_unimplemented_device("FCE",       0x40021000, 0x400);
-    create_unimplemented_device("USB",       0x40022000, 0x400);
+    create_unimplemented_device("PBA2",      0x50000000, 0x4000);
+    create_unimplemented_device("SCU&RTC",   0x50004000, 0x4000);
+    create_unimplemented_device("WDR",       0x50008000, 0x4000);
+    create_unimplemented_device("ETH",       0x5000C000, 0x4000);
+    create_unimplemented_device("DMA0",      0x50010000, 0x4000);
+    create_unimplemented_device("DMA1",      0x50014000, 0x4000);
+    create_unimplemented_device("FCE",       0x50018000, 0x4000);
+    create_unimplemented_device("USB",       0x5001C000, 0x4000);
     /*Peripherals 3*/
-    create_unimplemented_device("PMU0reg",   0x40023000, 0x400);
-    create_unimplemented_device("PMU0pref",  0x40023000, 0x400);
-    create_unimplemented_device("EBUreg",    0x40023000, 0x400);
-    /*External SRAM*/
-    create_unimplemented_device("EBUCS0m",   0x40023000, 0x400);
-    create_unimplemented_device("EBUCS1m",   0x40023000, 0x400);
-    create_unimplemented_device("EBUCS2m",   0x40023000, 0x400);
-    create_unimplemented_device("EBUCS3m",   0x40023000, 0x400);
-    /*External device*/
-    create_unimplemented_device("EBUCS0d",   0x40023000, 0x400);
-    create_unimplemented_device("EBUCS1d",   0x40023000, 0x400);
-    create_unimplemented_device("EBUCS2d",   0x40023000, 0x400);
-    create_unimplemented_device("EBUCS3d",   0x40023000, 0x400);
-    /*Private peripheral Bus*/
-    create_unimplemented_device("ITM",       0x40023000, 0x400);
-    create_unimplemented_device("DWT",       0x40023000, 0x400);
-    create_unimplemented_device("FPB",       0x40023000, 0x400);
-    create_unimplemented_device("SCS",       0x40023000, 0x400);
-    create_unimplemented_device("SysTick",   0x40023000, 0x400);
-    create_unimplemented_device("FPU",       0x40023000, 0x400);
-    create_unimplemented_device("TPIU",      0x40023000, 0x400);
-    create_unimplemented_device("ETM",       0x40023000, 0x400);
-    create_unimplemented_device("ROMtbl",    0x40023000, 0x400);
+    create_unimplemented_device("PMU0reg",   0x58000000, 0x4000);
+    create_unimplemented_device("PMU0pref",  0x58004000, 0x4000);
+    create_unimplemented_device("EBUreg",    0x58008000, 0x4000);
 }
 
 
@@ -139,7 +121,7 @@ static void xmc4500_soc_class_init(ObjectClass* klass, const void* data)
 
 /*init the struct object with initfn for instance and class*/
 static const TypeInfo xmc4500_soc_info = {
-    .name = TYPE_XMC_4500_SOC,
+    .name = TYPE_XMC4500_SOC,
     .parent = TYPE_SYS_BUS_DEVICE, /*class SysbusDevice*/
     .instance_size = sizeof(XMC4500State),
     .instance_init = xmc4500_soc_initfn,

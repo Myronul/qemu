@@ -368,6 +368,17 @@ config RASPI
     select BCM2835_SPI
     select BCM2835_I2C
 
+config XMC4500_SOC
+    bool
+    select ARM_V7M
+    select UNIMP
+
+config XMC4500_EVB
+    bool
+    default y
+    depends on TCG && ARM
+    select XMC4500_SOC
+
 config STM32F100_SOC
     bool
     select ARM_V7M

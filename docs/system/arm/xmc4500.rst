@@ -1,0 +1,12 @@
+XMC4500 EVB
+===========
+
+The ``xmc4500-evb`` machine provides a minimal Infineon XMC4500
+Cortex-M4 platform with 1 MiB of flash and 64 KiB of SRAM. Peripherals
+other than the Cortex-M core are currently unimplemented.
+
+Run a firmware image with:
+
+.. code-block:: console
+
+   qemu-system-arm -M xmc4500-evb -kernel firmware.elf -nographic

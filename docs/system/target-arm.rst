@@ -107,6 +107,7 @@ Board-specific documentation
    arm/xlnx-versal-virt
    arm/xlnx-zynq
    arm/xlnx-zcu102
+   arm/xmc4500
 
 Emulated CPU architecture support
 =================================

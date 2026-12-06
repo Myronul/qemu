@@ -5,11 +5,11 @@
 #include "qom/object.h"
 #include "hw/core/clock.h"
 
-#define TYPE_XMC_4500_SOC "xmc4500_soc"
+#define TYPE_XMC4500_SOC "xmc4500_soc"
 OBJECT_DECLARE_SIMPLE_TYPE(XMC4500State, XMC4500_SOC)
 
 #define FLASH_BASE_ADDRESS 0x08000000
-#define FLASH_SIZE (512*1024) /*512Kbytes*/
+#define FLASH_SIZE (1024*1024) /*1024Kbytes*/
 #define SRAM_BASE_ADDRESS 0x20000000
 #define SRAM_SIZE (64*1024) /*64Kbytes*/
 
